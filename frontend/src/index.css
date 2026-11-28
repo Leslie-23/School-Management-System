@@ -1,95 +1,33 @@
-* {
-  font-family: 'Poppins', sans-serif;
-  margin: 0;
-}
-
-a {
-  text-decoration: none;
-  color: inherit;
-}
-
-::-webkit-scrollbar {
-  display: none;
-}
-
 :root {
-  --color-bg: #1f1f38;
-  --color-bg-variant: #2c2c6c;
-  --color-primary: #4db5ff;
-  --color-primary-variant: rgba(77, 181, 255, 0.4);
-  --color-light: rgba(255, 255, 255, 0.6);
+  --bg: #fbfbf9;
+  --soft: #f1f1ee;
+  --ink: #111112;
+  --body: #3d3e43;
+  --mute: #6b6c72;
+  --line: #e4e4e1;
+  --accent: #34bb78;
+  --accent-ink: #1b7a4b;
+  --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-/* FORM */
-.register {
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  /* color: #ffffff; */
-  /* background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("https://images.unsplash.com/photo-1510936111840-65e151ad71bb?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=890&q=80"); */
-  /* background-color: var(--color-bg);
-  background-size: cover;
-  background-blend-mode: darken; */
-  font-family: "Josefin Sans", sans-serif;
-}
+* { margin: 0; }
+html { scroll-behavior: smooth; }
+a { text-decoration: none; color: inherit; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--line); border-radius: 999px; border: 2px solid var(--bg); }
+::-webkit-scrollbar-track { background: transparent; }
 
-.registerTitle {
-  font-size: 50px;
-}
+/* small uppercase mono label, used all over */
+.label { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; line-height: 1.4; color: var(--mute); }
 
-.registerForm {
-  margin-top: -50px;
-  display: flex;
-  flex-direction: column;
-}
-
-.registerForm>label {
-  margin: 10px 0;
-  color: rgb(0, 0, 0);
-}
-
-.registerInput {
-  padding: 10px;
-  background-color: white;
-  border: none;
-  border-radius: 10px;
-}
-
-.registerInput:focus {
-  outline: none;
-}
-
-.registerButton {
-  margin-top: 20px;
-  cursor: pointer;
-  background-color: #000000;
-  color: white;
-  padding: 10px;
-  border: none;
-  border-radius: 10px;
-  text-align: center;
-}
-
-.registerButton:hover {
-  background-color: #313131;
-}
-
-@media screen and (max-width: 480px) {
-  .register {
-    background-position: right;
-  }
-
-  .registerInput {
-    font-size: 15px;
-    padding: 15px;
-    border-radius: 8px;
-  }
-
-  .registerButton {
-    font-size: 16px;
-    padding: 20px;
-    border-radius: 12px;
-  }
-}
+/* legacy form classes still used by the profile edit screen */
+.register { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 32px 16px; }
+.registerTitle { font-size: 32px; font-weight: 600; letter-spacing: -0.035em; color: var(--ink); }
+.registerForm { margin-top: 24px; display: flex; flex-direction: column; width: min(420px, 100%); }
+.registerForm > label { margin: 14px 0 6px; font-size: 14px; font-weight: 500; color: var(--ink); }
+.registerInput { height: 46px; padding: 0 14px; border: 1px solid var(--line); border-radius: 12px; background: #fff; font-size: 15px; color: var(--ink); outline: none; transition: border-color .2s; }
+.registerInput:hover { border-color: var(--mute); }
+.registerInput:focus { border-color: var(--ink); }
+.registerButton { margin-top: 22px; height: 46px; border: 0; border-radius: 999px; background: var(--ink); color: #fff; font-size: 15px; font-weight: 500; cursor: pointer; transition: background-color .2s, transform .15s; }
+.registerButton:hover { background: #2b2b2f; }
+.registerButton:active { transform: scale(0.98); }

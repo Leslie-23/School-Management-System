@@ -1,12 +1,16 @@
 import React, { useState } from 'react'
 import { StyledTableCell, StyledTableRow } from './styles';
-import { Table, TableBody, TableContainer, TableHead, TablePagination } from '@mui/material';
+import { Box, Table, TableBody, TableContainer, TableHead, TablePagination, useMediaQuery } from '@mui/material';
+import { RowCards } from './RowCards';
 
 const TableTemplate = ({ buttonHaver: ButtonHaver, columns, rows }) => {
     const [page, setPage] = useState(0);
     const [rowsPerPage, setRowsPerPage] = useState(5);
+    const small = useMediaQuery('(max-width:760px)');
+    const pageRows = rows.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage);
     return (
         <>
+            {small ? <RowCards columns={columns} rows={pageRows} ButtonHaver={ButtonHaver} /> : (
             <TableContainer>
                 <Table stickyHeader aria-label="sticky table">
                     <TableHead>
@@ -52,6 +56,7 @@ const TableTemplate = ({ buttonHaver: ButtonHaver, columns, rows }) => {
                     </TableBody>
                 </Table>
             </TableContainer>
+            )}
             <TablePagination
                 rowsPerPageOptions={[5, 10, 25, 100]}
                 component="div"

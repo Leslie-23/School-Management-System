@@ -9,19 +9,16 @@ import {
 
 const drawerWidth = 240
 
-export const StyledTableCell = styled(TableCell)(({ theme }) => ({
-    [`&.${tableCellClasses.head}`]: {
-        backgroundColor: theme.palette.common.black,
-        color: theme.palette.common.white,
-    },
+// Head cells get their look from the theme (soft background, mono uppercase label). Rows highlight on hover instead of zebra stripes.
+export const StyledTableCell = styled(TableCell)(() => ({
     [`&.${tableCellClasses.body}`]: {
         fontSize: 14,
     },
 }));
 
 export const StyledTableRow = styled(TableRow)(({ theme }) => ({
-    '&:nth-of-type(odd)': {
-        backgroundColor: theme.palette.action.hover,
+    '&.MuiTableRow-hover:hover, tbody &:hover': {
+        backgroundColor: '#f7f7f4',
     },
     // hide last border
     '&:last-child td, &:last-child th': {

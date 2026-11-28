@@ -1,11 +1,13 @@
 import React, { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux';
 import { getAllNotices } from '../redux/noticeRelated/noticeHandle';
-import { Paper } from '@mui/material';
+import { Box, useMediaQuery } from '@mui/material';
+import { Panel, Empty } from './Ui';
 import TableViewTemplate from './TableViewTemplate';
 
 const SeeNotice = () => {
     const dispatch = useDispatch();
+    const small = useMediaQuery('(max-width:760px)');
 
     const { currentUser, currentRole } = useSelector(state => state.user);
     const { noticesList, loading, error, response } = useSelector((state) => state.notice);
@@ -40,23 +42,27 @@ const SeeNotice = () => {
         };
     });
     return (
-        <div style={{ marginTop: '50px', marginRight: '20px' }}>
+        <Panel title="Notices">
             {loading ? (
-                <div style={{ fontSize: '20px' }}>Loading...</div>
-            ) : response ? (
-                <div style={{ fontSize: '20px' }}>No Notices to Show Right Now</div>
+                <Empty title="Loading…" />
+            ) : response || !Array.isArray(noticesList) || noticesList.length === 0 ? (
+                <Empty title="No notices right now" text="Announcements from your school will appear here." />
             ) : (
-                <>
-                    <h3 style={{ fontSize: '30px', marginBottom: '40px' }}>Notices</h3>
-                    <Paper sx={{ width: '100%', overflow: 'hidden' }}>
-                        {Array.isArray(noticesList) && noticesList.length > 0 &&
-                            <TableViewTemplate columns={noticeColumns} rows={noticeRows} />
-                        }
-                    </Paper>
-                </>
+                small ? (
+                    <Box component="ul" sx={{ listStyle: 'none', m: 0, p: 0, borderTop: '1px solid #e4e4e1' }}>
+                        {noticeRows.map((n, i) => (
+                            <Box component="li" key={n.id} sx={{ px: 2.25, py: 2, borderTop: i ? '1px solid #e4e4e1' : 0 }}>
+                                <Box className="label">{n.date}</Box>
+                                <Box sx={{ mt: 0.75, fontSize: 16, fontWeight: 600, letterSpacing: '-0.015em' }}>{n.title}</Box>
+                                <Box sx={{ mt: 0.5, fontSize: 15, lineHeight: 1.55, color: '#3d3e43' }}>{n.details}</Box>
+                            </Box>
+                        ))}
+                    </Box>
+                ) : (
+                    <TableViewTemplate columns={noticeColumns} rows={noticeRows} />
+                )
             )}
-        </div>
-
+        </Panel>
     )
 }
 

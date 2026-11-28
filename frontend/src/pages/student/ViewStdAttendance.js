@@ -64,7 +64,7 @@ const ViewStdAttendance = () => {
     const renderTableSection = () => {
         return (
             <>
-                <Typography variant="h4" align="center" gutterBottom>
+                <Typography variant="h4" component="h2" align="left" sx={{ mb: 3, fontSize: "clamp(26px, 3vw, 38px)", letterSpacing: "-0.04em" }}>
                     Attendance
                 </Typography>
                 <Table>
@@ -160,7 +160,7 @@ const ViewStdAttendance = () => {
                             {selectedSection === 'table' && renderTableSection()}
                             {selectedSection === 'chart' && renderChartSection()}
 
-                            <Paper sx={{ position: 'fixed', bottom: 0, left: 0, right: 0 }} elevation={3}>
+                            <Paper sx={{ position: 'fixed', bottom: 0, left: { xs: 0, md: 264 }, right: 0, zIndex: 5 }} elevation={3}>
                                 <BottomNavigation value={selectedSection} onChange={handleSectionChange} showLabels>
                                     <BottomNavigationAction
                                         label="Table"

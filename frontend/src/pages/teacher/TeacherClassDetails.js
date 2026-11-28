@@ -149,7 +149,7 @@ const TeacherClassDetails = () => {
                 <div>Loading...</div>
             ) : (
                 <>
-                    <Typography variant="h4" align="center" gutterBottom>
+                    <Typography variant="h4" component="h2" align="left" sx={{ mb: 3, fontSize: "clamp(26px, 3vw, 38px)", letterSpacing: "-0.04em" }}>
                         Class Details
                     </Typography>
                     {getresponse ? (
@@ -160,8 +160,8 @@ const TeacherClassDetails = () => {
                         </>
                     ) : (
                         <Paper sx={{ width: '100%', overflow: 'hidden' }}>
-                            <Typography variant="h5" gutterBottom>
-                                Students List:
+                            <Typography variant="h5" component="h3" sx={{ px: { xs: 2.25, md: 3 }, pt: 2.5, pb: 1.5, fontSize: 20 }}>
+                                Students
                             </Typography>
 
                             {Array.isArray(sclassStudents) && sclassStudents.length > 0 &&

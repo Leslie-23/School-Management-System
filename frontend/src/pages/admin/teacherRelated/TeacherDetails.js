@@ -32,7 +32,7 @@ const TeacherDetails = () => {
                 <div>Loading...</div>
             ) : (
                 <Container>
-                    <Typography variant="h4" align="center" gutterBottom>
+                    <Typography variant="h4" component="h2" align="left" sx={{ mb: 3, fontSize: "clamp(26px, 3vw, 38px)", letterSpacing: "-0.04em" }}>
                         Teacher Details
                     </Typography>
                     <Typography variant="h6" gutterBottom>

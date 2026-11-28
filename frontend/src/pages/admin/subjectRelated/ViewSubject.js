@@ -109,8 +109,8 @@ const ViewSubject = () => {
           </>
         ) : (
           <>
-            <Typography variant="h5" gutterBottom>
-              Students List:
+            <Typography variant="h5" component="h3" sx={{ px: { xs: 2.25, md: 3 }, pt: 2.5, pb: 1.5, fontSize: 20 }}>
+              Students
             </Typography>
 
             {selectedSection === 'attendance' &&
@@ -120,7 +120,7 @@ const ViewSubject = () => {
               <TableTemplate buttonHaver={StudentsMarksButtonHaver} columns={studentColumns} rows={studentRows} />
             }
 
-            <Paper sx={{ position: 'fixed', bottom: 0, left: 0, right: 0 }} elevation={3}>
+            <Paper sx={{ position: 'fixed', bottom: 0, left: { xs: 0, md: 264 }, right: 0, zIndex: 5 }} elevation={3}>
               <BottomNavigation value={selectedSection} onChange={handleSectionChange} showLabels>
                 <BottomNavigationAction
                   label="Attendance"
@@ -146,7 +146,7 @@ const ViewSubject = () => {
 
     return (
       <>
-        <Typography variant="h4" align="center" gutterBottom>
+        <Typography variant="h4" component="h2" align="left" sx={{ mb: 3, fontSize: "clamp(26px, 3vw, 38px)", letterSpacing: "-0.04em" }}>
           Subject Details
         </Typography>
         <Typography variant="h6" gutterBottom>
