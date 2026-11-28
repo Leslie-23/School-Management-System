@@ -1,0 +1,10 @@
+# Copy to ~/proxy/conf/sites/school.caddy on the server, then: docker exec caddy caddy reload --config /etc/caddy/Caddyfile
+school.leslieajayi.com {
+	encode gzip
+	reverse_proxy school-web:80
+}
+
+school-api.leslieajayi.com {
+	encode gzip
+	reverse_proxy school-api:8080
+}

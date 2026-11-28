@@ -1,0 +1,24 @@
+# School Management System on the shared server. Both containers join the external "proxy" network (Caddy).
+# Secrets live in .env next to this file (never committed):  MONGO_URL=...
+services:
+  school-api:
+    build: ./backend
+    container_name: school-api
+    restart: unless-stopped
+    mem_limit: 384m
+    env_file: .env
+    environment:
+      CORS_ORIGINS: https://school.leslieajayi.com
+    networks: [proxy]
+  school-web:
+    build:
+      context: ./frontend
+      args:
+        REACT_APP_BASE_URL: https://school-api.leslieajayi.com
+    container_name: school-web
+    restart: unless-stopped
+    mem_limit: 64m
+    networks: [proxy]
+networks:
+  proxy:
+    external: true
