@@ -1,104 +1,35 @@
 import styled from 'styled-components';
 import { Button } from '@mui/material';
 
-export const RedButton = styled(Button)`
+/* The old app had a different colour per screen. Names are kept so every screen still works,
+   but they now map onto three roles: primary (ink), positive (green) and destructive (red). */
+const base = `
   && {
-    background-color: #f00;
-    color: white;
-    margin-left: 4px;
-    &:hover {
-      background-color: #eb7979;
-      border-color: #f26767;
-      box-shadow: none;
-    }
+    border-radius: 999px;
+    min-height: 40px;
+    padding-inline: 20px;
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: -0.01em;
+    box-shadow: none;
+    border: 1px solid transparent;
+    transition: background-color .2s, border-color .2s, transform .15s;
+    &:active { transform: scale(0.98); }
+    &:hover { box-shadow: none; }
+    &.Mui-disabled { background-color: #e4e4e1; color: #9a9ba0; }
   }
 `;
+const primary = `${base} && { background-color: #111112; color: #fff; &:hover { background-color: #2b2b2f; } }`;
+const positive = `${base} && { background-color: #1b7a4b; color: #fff; &:hover { background-color: #166640; } }`;
+const danger = `${base} && { background-color: #fff; color: #b42318; border-color: #f0c9c5; &:hover { background-color: #fdf1f0; border-color: #b42318; } }`;
+const dangerSolid = `${base} && { background-color: #b42318; color: #fff; &:hover { background-color: #912018; } }`;
 
-export const BlackButton = styled(Button)`
-  && {
-    background-color: #000000;
-    color: white;
-    margin-left: 4px;
-    &:hover {
-      background-color: #212020;
-      border-color: #212020;
-      box-shadow: none;
-    }
-  }
-`;
-
-export const DarkRedButton = styled(Button)`
-  && {
-    background-color: #650909;
-    color: white;
-    &:hover {
-      background-color: #eb7979;
-      border-color: #f26767;
-      box-shadow: none;
-    }
-  }
-`;
-
-export const BlueButton = styled(Button)`
-  && {
-    background-color: #080a43;
-    color: #fff;
-    &:hover {
-      background-color: #0a1e82;
-    }
-  }
-`;
-
-export const PurpleButton = styled(Button)`
-  && {
-    background-color: #270843;
-    color: #fff;
-    &:hover {
-      background-color: #3f1068;
-    }
-  }
-`;
-
-export const LightPurpleButton = styled(Button)`
-  && {
-    background-color: #7f56da;
-    color: #fff;
-    &:hover {
-      background-color: #7a1ccb;
-    }
-  }
-`;
-
-export const GreenButton = styled(Button)`
-  && {
-    background-color: #133104;
-    color: #fff;
-    &:hover {
-      background-color: #266810;
-    }
-  }
-`;
-
-export const BrownButton = styled(Button)`
-  && {
-    background-color: #2c1006;
-    color: white;
-    &:hover {
-      background-color: #40220c;
-      border-color: #40220c;
-      box-shadow: none;
-    }
-  }
-`;
-
-export const IndigoButton = styled(Button)`
-  && {
-    background-color: #2f2b80;
-    color: white;
-    &:hover {
-      background-color: #534ea6;
-      border-color: #473d90;
-      box-shadow: none;
-    }
-  }
-`;
+export const RedButton = styled(Button)`${danger}`;
+export const DarkRedButton = styled(Button)`${dangerSolid}`;
+export const BlackButton = styled(Button)`${primary}`;
+export const BlueButton = styled(Button)`${primary}`;
+export const PurpleButton = styled(Button)`${primary}`;
+export const IndigoButton = styled(Button)`${primary}`;
+export const BrownButton = styled(Button)`${primary}`;
+export const LightPurpleButton = styled(Button)`${positive}`;
+export const GreenButton = styled(Button)`${positive}`;

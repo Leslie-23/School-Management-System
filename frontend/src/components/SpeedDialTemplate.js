@@ -24,11 +24,15 @@ const SpeedDialTemplate = ({ actions }) => {
 export default SpeedDialTemplate
 
 const CustomSpeedDial = styled(SpeedDial)`
+  position: fixed !important;
+  right: 24px;
+  bottom: 24px;
+  z-index: 20;
   .MuiSpeedDial-fab {
-    background-color: #032803;
-    
+    background-color: #111112;
+    box-shadow: 0 8px 24px rgba(17, 17, 18, 0.25);
     &:hover {
-      background-color: green;
+      background-color: #2b2b2f;
     }
   }
 `;

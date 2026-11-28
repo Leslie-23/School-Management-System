@@ -26,7 +26,7 @@ const StudentProfile = () => {
             </Grid>
             <Grid item xs={12}>
               <Box display="flex" justifyContent="center">
-                <Typography variant="h5" component="h2" textAlign="center">
+                <Typography variant="h5" component="h2" textAlign="left">
                   {currentUser.name}
                 </Typography>
               </Box>
