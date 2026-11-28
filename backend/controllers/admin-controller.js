@@ -57,8 +57,11 @@ const Complain = require('../models/complainSchema.js');
 
 const adminRegister = async (req, res) => {
     try {
+        const salt = await bcrypt.genSalt(10);
+        const hashedPass = await bcrypt.hash(req.body.password, salt);
         const admin = new Admin({
-            ...req.body
+            ...req.body,
+            password: hashedPass
         });
 
         const existingAdminByEmail = await Admin.findOne({ email: req.body.email });
@@ -84,7 +87,14 @@ const adminLogIn = async (req, res) => {
     if (req.body.email && req.body.password) {
         let admin = await Admin.findOne({ email: req.body.email });
         if (admin) {
-            if (req.body.password === admin.password) {
+            // rows saved before hashing was added hold the plain password: accept it once, then store a hash
+            const hashed = typeof admin.password === "string" && admin.password.startsWith("$2");
+            const valid = hashed ? await bcrypt.compare(req.body.password, admin.password) : req.body.password === admin.password;
+            if (valid) {
+                if (!hashed) {
+                    admin.password = await bcrypt.hash(req.body.password, 10);
+                    await admin.save();
+                }
                 admin.password = undefined;
                 res.send(admin);
             } else {

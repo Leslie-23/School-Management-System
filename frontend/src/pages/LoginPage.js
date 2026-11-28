@@ -24,6 +24,11 @@ import styled from "styled-components";
 import { loginUser } from "../redux/userRelated/userHandle";
 import Popup from "../components/Popup";
 
+
+// Demo accounts on the live site (created by backend/seed-demo.js). Shown as placeholders so a visitor can try it.
+const DEMO = { password: "Demo@2026", admin: "admin@demo.school", teacher: "teacher@demo.school", rollNum: "1", studentName: "Demo Student" };
+const SHOW = { InputLabelProps: { shrink: true } };
+
 const defaultTheme = createTheme();
 
 const LoginPage = ({ role }) => {
@@ -87,21 +92,21 @@ const LoginPage = ({ role }) => {
   };
 
   const guestModeHandler = () => {
-    const password = "zxc";
+    const password = DEMO.password;
 
     if (role === "Admin") {
-      const email = "yogendra@12";
+      const email = DEMO.admin;
       const fields = { email, password };
       setGuestLoader(true);
       dispatch(loginUser(fields, role));
     } else if (role === "Student") {
-      const rollNum = "1";
-      const studentName = "Dipesh Awasthi";
+      const rollNum = DEMO.rollNum;
+      const studentName = DEMO.studentName;
       const fields = { rollNum, studentName, password };
       setGuestLoader(true);
       dispatch(loginUser(fields, role));
     } else if (role === "Teacher") {
-      const email = "tony@12";
+      const email = DEMO.teacher;
       const fields = { email, password };
       setGuestLoader(true);
       dispatch(loginUser(fields, role));
@@ -164,6 +169,8 @@ const LoginPage = ({ role }) => {
                     id="rollNumber"
                     label="Enter your Roll Number"
                     name="rollNumber"
+                    placeholder={DEMO.rollNum}
+                    {...SHOW}
                     autoComplete="off"
                     type="number"
                     autoFocus
@@ -178,6 +185,8 @@ const LoginPage = ({ role }) => {
                     id="studentName"
                     label="Enter your name"
                     name="studentName"
+                    placeholder={DEMO.studentName}
+                    {...SHOW}
                     autoComplete="name"
                     autoFocus
                     error={studentNameError}
@@ -193,6 +202,8 @@ const LoginPage = ({ role }) => {
                   id="email"
                   label="Enter your email"
                   name="email"
+                  placeholder={role === "Teacher" ? DEMO.teacher : DEMO.admin}
+                  {...SHOW}
                   autoComplete="email"
                   autoFocus
                   error={emailError}
@@ -208,6 +219,8 @@ const LoginPage = ({ role }) => {
                 label="Password"
                 type={toggle ? "text" : "password"}
                 id="password"
+                placeholder={DEMO.password}
+                {...SHOW}
                 autoComplete="current-password"
                 error={passwordError}
                 helperText={passwordError && "Password is required"}
